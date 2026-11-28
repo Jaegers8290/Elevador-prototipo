@@ -61,13 +61,15 @@ public final class Constants {
     public static final double kSupplyCurrentLimitAmps = 40.0;
     public static final double kStatorCurrentLimitAmps = 80.0;
 
-    // Ganancias iniciales de Slot 0 ajustadas para carga estimada de 30 kg y transmision 25:1.
-    // Ajustar kG, kP y kV en banco/robot una vez definida la polea y el peso final.
+    // Ganancias de Slot 0 para control PID directo en bucle cerrado (PositionVoltage).
+    // kP: respuesta proporcional directa al error de posicion en rotaciones.
+    // kD: amortiguamiento derivativo para evitar sobrepaso (overshoot).
+    // kG: compensacion directa de gravedad para soportar los ~30 kg.
     public static final double kP = 6.0;
     public static final double kI = 0.0;
-    public static final double kD = 0.10;
+    public static final double kD = 0.15;
     public static final double kS = 0.15;
-    public static final double kV = 3.0;
+    public static final double kV = 0.0;
     public static final double kG = 0.22;
 
     // Perfil Motion Magic lento y seguro para pruebas iniciales.

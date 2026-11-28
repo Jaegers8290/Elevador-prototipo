@@ -10,8 +10,8 @@ import com.ctre.phoenix6.StatusSignal;
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.controls.DutyCycleOut;
 import com.ctre.phoenix6.controls.Follower;
-import com.ctre.phoenix6.controls.MotionMagicVoltage;
 import com.ctre.phoenix6.controls.NeutralOut;
+import com.ctre.phoenix6.controls.PositionVoltage;
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.signals.GravityTypeValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
@@ -53,8 +53,8 @@ public class ElevatorSubsystem extends SubsystemBase implements AutoCloseable {
   private final StatusSignal<AngularVelocity> m_leaderVelocitySignal;
   private final StatusSignal<AngularVelocity> m_followerVelocitySignal;
 
-  private final MotionMagicVoltage m_motionMagicRequest = new MotionMagicVoltage(0.0)
-      .withEnableFOC(ElevatorConstants.kEnableFOC);
+  private final PositionVoltage m_positionVoltageRequest =
+      new PositionVoltage(0.0).withEnableFOC(ElevatorConstants.kEnableFOC);
   private final DutyCycleOut m_dutyCycleRequest = new DutyCycleOut(0.0).withEnableFOC(ElevatorConstants.kEnableFOC);
   private final NeutralOut m_neutralRequest = new NeutralOut();
   private final Follower m_followerRequest = new Follower(ElevatorConstants.kLeaderMotorId,
@@ -275,11 +275,11 @@ public class ElevatorSubsystem extends SubsystemBase implements AutoCloseable {
     return 0.0;
   }
 
-  /** Envia al elevador a una posicion objetivo en metros usando Motion Magic. */
+  /** Envia al elevador a una posicion objetivo en metros usando control PID directo (PositionVoltage). */
   public void setTargetMeters(double meters) {
     m_targetMeters = meters;
     m_leaderMotor.setControl(
-        m_motionMagicRequest.withPosition(metersToMechanismRotations(meters)));
+        m_positionVoltageRequest.withPosition(metersToMechanismRotations(meters)));
     m_followerMotor.setControl(m_followerRequest);
   }
 
