@@ -61,20 +61,11 @@ public final class Constants {
     public static final double kSupplyCurrentLimitAmps = 40.0;
     public static final double kStatorCurrentLimitAmps = 80.0;
 
-    // Ganancias de Slot 0 para control PID directo en bucle cerrado (PositionVoltage).
-    // kP: respuesta proporcional directa al error de posicion en rotaciones.
-    // kD: amortiguamiento derivativo para evitar sobrepaso (overshoot).
-    // kG: compensacion directa de gravedad para soportar los ~30 kg.
+    // Ganancias de Slot 0 para control PID directo (PositionVoltage).
+    // Solo PID puro: proporcional (kP), integral (kI) y derivativo (kD).
     public static final double kP = 6.0;
     public static final double kI = 0.0;
     public static final double kD = 0.15;
-    public static final double kS = 0.15;
-    public static final double kV = 0.0;
-    public static final double kG = 0.22;
-
-    // Perfil Motion Magic lento y seguro para pruebas iniciales.
-    public static final double kMotionMagicCruiseVelocityRps = 2.0;
-    public static final double kMotionMagicAccelerationRpsPerSec = 4.0;
 
     // Limite de velocidad manual con ambos joysticks (0.0 a 1.0, p. ej. 0.50 = 50% maximo).
     // Cambia este valor si quieres que suba/baje mas lento o mas rapido en modo manual.

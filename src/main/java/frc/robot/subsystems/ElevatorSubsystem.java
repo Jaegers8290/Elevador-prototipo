@@ -13,7 +13,6 @@ import com.ctre.phoenix6.controls.Follower;
 import com.ctre.phoenix6.controls.NeutralOut;
 import com.ctre.phoenix6.controls.PositionVoltage;
 import com.ctre.phoenix6.hardware.TalonFX;
-import com.ctre.phoenix6.signals.GravityTypeValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
 import com.ctre.phoenix6.sim.TalonFXSimState;
 import edu.wpi.first.math.MathUtil;
@@ -156,13 +155,6 @@ public class ElevatorSubsystem extends SubsystemBase implements AutoCloseable {
     leaderConfig.Slot0.kP = ElevatorConstants.kP;
     leaderConfig.Slot0.kI = ElevatorConstants.kI;
     leaderConfig.Slot0.kD = ElevatorConstants.kD;
-    leaderConfig.Slot0.kS = ElevatorConstants.kS;
-    leaderConfig.Slot0.kV = ElevatorConstants.kV;
-    leaderConfig.Slot0.kG = ElevatorConstants.kG;
-    leaderConfig.Slot0.GravityType = GravityTypeValue.Elevator_Static;
-
-    leaderConfig.MotionMagic.MotionMagicCruiseVelocity = ElevatorConstants.kMotionMagicCruiseVelocityRps;
-    leaderConfig.MotionMagic.MotionMagicAcceleration = ElevatorConstants.kMotionMagicAccelerationRpsPerSec;
 
     leaderConfig.SoftwareLimitSwitch.ReverseSoftLimitEnable = ElevatorConstants.kEnableSoftLimits;
     leaderConfig.SoftwareLimitSwitch.ReverseSoftLimitThreshold = metersToMechanismRotations(
